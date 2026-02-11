@@ -1,4 +1,5 @@
 require("dotenv").config();
+const path = require("path");
 const express = require("express");
 const http = require("http");
 const cors = require("cors");
@@ -27,7 +28,7 @@ app.use("/api/messages", messageRoutes);
 
 // Default page
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "view","login.html"));
+    res.sendFile(path.join(__dirname, "public", "view","login.html"));
 });
 
 const ROOMS = ["devops", "cloud computing", "covid19", "sports", "nodeJS"];

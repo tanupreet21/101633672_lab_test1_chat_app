@@ -20,7 +20,7 @@ $("#signupBtn").on("click", async () => {
             return $("#msg").text(data.message || "Signup failed.")
         }
         // Go to login
-        window.location.href = "/view/login.html";
+        window.location.href = "../view/login.html";
 
     } catch (e) {
         $("#msg").text("Network error!");
