@@ -5,6 +5,7 @@ const http = require("http");
 const connectDb = require("./config/db");
 const authRoutes = require("./routes/auth");
 const usersRoutes = require("./routes/users");
+const messageRoutes = require("./routes/messages");
 
 const app = express();
 const server = http.createServer(app);
@@ -12,7 +13,8 @@ const server = http.createServer(app);
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
-app.use("/api/users", usersRoutes)
+app.use("/api/users", usersRoutes);
+app.use("/api/messages", messageRoutes);
 
 const PORT = process.env.PORT || 3000;
 (async () => {
