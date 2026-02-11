@@ -1,0 +1,28 @@
+$("#signupBtn").on("click", async () => {
+
+    $("#msg").text("");
+
+    const payload = {
+        username: $("#username").val().trim(),
+        firstname: $("#firstname").val().trim(),
+        lastname: $("#lastname").val().trim(),
+        password: $("#password").val()
+    }
+
+    try {
+        const res = await fetch("/api/auth/signup", {
+            method: "POST",
+            headers: { "Content-type": "application.json"},
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json;
+        if(!res.ok) {
+            return $("#msg").text(data.message || "Signup failed.")
+        }
+        // Go to login
+        window.location.href = "/view/login.html";
+
+    } catch (e) {
+        $("#msg").text("Network error!");
+    }
+});
