@@ -3,13 +3,14 @@ const express = require("express");
 const http = require("http");
 
 const connectDb = require("./config/db");
+const authRoutes = require("./routes/auth");
 
 const app = express();
 const server = http.createServer(app);
 
 app.use(express.json());
 
-
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 3000;
 (async () => {
