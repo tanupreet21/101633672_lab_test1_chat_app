@@ -1,25 +1,24 @@
 .chat-box {
-    height: 65vh;
-    overflow-y: auto;
-    background: #fafafa;
-  }
-  
-  .msg {
-    padding: 8px 10px;
-    margin-bottom: 6px;
-    border-radius: 10px;
-  }
-  
-  .msg.system {
-    background: #fff3cd;
-  }
-  
-  .msg.me {
-    background: #d1e7dd;
-    text-align: right;
-  }
-  
-  .msg.other {
-    background: #e2e3e5;
-  }
-  
+  height: 65vh;
+  overflow-y: auto;
+  background: #fafafa;
+}
+
+.msg {
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+}
+
+.msg.system {
+  background: #fff3cd;
+}
+
+.msg.me {
+  background: #d1e7dd;
+  text-align: right;
+}
+
+.msg.other {
+  background: #e2e3e5;
+}

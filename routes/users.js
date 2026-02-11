@@ -8,14 +8,15 @@ const router = express.Router();
  * /api/users
  */
 router.get("/", async (req, res) => {
-    try {
-        const users = await User
-            .find({}, { username: 1, firstname: 1, lastname: 1, _id: 0})
-            .sort({ username: 1});
-        res.json(users);    
-    } catch (err) {
-        res.status(500).json({ message: err.message});
-    }
+  try {
+    const users = await User.find(
+      {},
+      { username: 1, firstname: 1, lastname: 1, _id: 0 }
+    ).sort({ username: 1 });
+    res.json(users);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 });
 
 module.exports = router;
